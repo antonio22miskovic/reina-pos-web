@@ -1,4 +1,4 @@
-# 🚀 Business Logic & Strategy Specification: Reina POS
+# � Business Logic & Strategy Specification: Reina POS
 
 ## 🎯 1. Oferta Comercial y Propuesta de Valor
 
@@ -43,3 +43,32 @@ El sistema soportará dos flujos de verificación de pago:
 ---
 
 ## 🛡️ 4. Flujo de Usuario y Licenciamiento
+
+```
+[ Visitante ] ──> [ Landing Page (Animada) ]
+│
+├──> [ Registro / Login ]
+│          │
+│          ├──> [ Generar Licencia Trial (30 días) ]
+│          └──> [ Seleccionar Método de Pago ]
+│                     │
+│                     ├──> (Pago Automático: Stripe/Binance) ──> [ Licencia Lifetime Inmediata ]
+│                     └──> (Pago Manual: Pago Móvil/Zelle) ───> [ Verificación en Admin Panel ]
+```
+
+---
+
+## 👑 5. Panel Administrativo (Backoffice & Control)
+
+El administrador del sistema debe tener visibilidad total y métricas en tiempo real:
+
+1. **Gestión de Usuarios y Descargas**:
+   - Registro de usuarios con fecha de creación y estado de cuenta.
+   - Registro de quienes activaron la versión *Trial* y días restantes de prueba.
+2. **Control de Licencias**:
+   - Listado global de licencias (Activas, Vencidas, Revocadas, Lifetime).
+   - Posibilidad de activar/desactivar licencias manualmente o extender periodos de prueba.
+3. **Módulo de Finanzas y Verificación de Pagos**:
+   - Panel de aprobación manual de pagos por Pago Móvil y Zelle.
+   - Historial de transacciones aprobadas, pendientes y rechazadas.
+   - Cálculo del Total Facturado (MRR / One-Time Revenue).
