@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Base layer — Reina POS
+   ============================================================ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-reina-dark-900 font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-reina-primary-200 text-reina-primary-900;
+  }
+}
+
+/* ============================================================
+   Components
+   ============================================================ */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-base
+           transition-all duration-200 ease-out
+           focus:outline-none focus:ring-4 focus:ring-reina-primary-300
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-reina-primary-700 text-white hover:bg-reina-primary-800
+           shadow-reina-glow hover:shadow-[0_0_80px_-10px_rgba(109,40,217,0.6)] hover:-translate-y-0.5;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-reina-primary-700 border-2 border-reina-primary-200
+           hover:border-reina-primary-700 hover:bg-reina-primary-50;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-reina-dark-700 hover:bg-reina-dark-100;
+  }
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  .eyebrow {
+    @apply inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-reina-primary-700 mb-3;
+  }
+  .h1 {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1];
+  }
+  .h2 {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.1];
+  }
+  .h3 {
+    @apply text-2xl sm:text-3xl font-bold leading-tight;
+  }
+  .lead {
+    @apply text-lg sm:text-xl text-reina-dark-600 leading-relaxed;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-reina-dark-100 shadow-reina-card;
+  }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+@layer utilities {
+  /* Animación inicial: oculto, se revela con useScrollReveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  .gradient-text {
+    @apply bg-reina-gradient bg-clip-text text-transparent;
+  }
+}
+
+/* Reduced motion — accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
