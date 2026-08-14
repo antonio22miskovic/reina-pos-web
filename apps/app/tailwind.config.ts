@@ -64,6 +64,7 @@ export default {
       },
       boxShadow: {
         'reina-glow': '0 0 60px -10px rgba(197, 155, 60, 0.45)',
+        'reina-glow-strong': '0 0 80px -10px rgba(197, 155, 60, 0.7)',
         'reina-card': '0 10px 40px -15px rgba(14, 27, 58, 0.18)',
       },
     },
