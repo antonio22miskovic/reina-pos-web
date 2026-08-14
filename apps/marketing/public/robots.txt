@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gracias
+Disallow: /admin
+
+Sitemap: https://reina-pos.com/sitemap.xml
