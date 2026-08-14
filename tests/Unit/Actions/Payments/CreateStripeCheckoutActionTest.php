@@ -13,7 +13,7 @@ beforeEach(function () {
     config(['reina.payments.live' => false]);
 });
 
-function makeOrder(?User $user = null): Order
+function makeStripeOrder(?User $user = null): Order
 {
     $user ??= User::factory()->create();
     return Order::create([
@@ -26,7 +26,7 @@ function makeOrder(?User $user = null): Order
 }
 
 it('modo dev: devuelve checkout_url mockeada sin llamar a Stripe', function () {
-    $order = makeOrder();
+    $order = makeStripeOrder();
 
     $result = app(CreateStripeCheckoutAction::class)->execute(
         $order,
@@ -49,14 +49,14 @@ it('modo live: falla si falta STRIPE_SECRET_KEY', function () {
     config(['reina.payments.live' => true]);
     config(['reina.gateways.stripe.secret_key' => '']);
 
-    $order = makeOrder();
+    $order = makeStripeOrder();
 
     expect(fn () => app(CreateStripeCheckoutAction::class)->execute($order, 'x', 'y'))
         ->toThrow(RuntimeException::class, 'STRIPE_SECRET_KEY');
 });
 
 it('persiste el session_id y payment_intent en gateway_payload', function () {
-    $order = makeOrder();
+    $order = makeStripeOrder();
 
     $result = app(CreateStripeCheckoutAction::class)->execute($order, 'x', 'y');
 
@@ -66,7 +66,7 @@ it('persiste el session_id y payment_intent en gateway_payload', function () {
 });
 
 it('es idempotente: una segunda llamada devuelve el mismo Payment', function () {
-    $order = makeOrder();
+    $order = makeStripeOrder();
 
     $first  = app(CreateStripeCheckoutAction::class)->execute($order, 'x', 'y');
     $second = app(CreateStripeCheckoutAction::class)->execute($order, 'x', 'y');

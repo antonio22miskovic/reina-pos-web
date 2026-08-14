@@ -13,7 +13,7 @@ beforeEach(function () {
     config(['reina.payments.live' => false]);
 });
 
-function makeOrder(): Order
+function makeBinanceOrder(): Order
 {
     $user = User::factory()->create();
     return Order::create([
@@ -26,7 +26,7 @@ function makeOrder(): Order
 }
 
 it('modo dev: devuelve checkout_url mockeada del BinancePayClient', function () {
-    $order = makeOrder();
+    $order = makeBinanceOrder();
 
     $result = app(CreateBinanceOrderAction::class)->execute(
         $order,
@@ -61,7 +61,7 @@ it('rechaza Order con amount <= 0', function () {
 });
 
 it('es idempotente: una segunda llamada devuelve el mismo Payment', function () {
-    $order = makeOrder();
+    $order = makeBinanceOrder();
 
     $first  = app(CreateBinanceOrderAction::class)->execute($order, 'x', 'y');
     $second = app(CreateBinanceOrderAction::class)->execute($order, 'x', 'y');
@@ -71,7 +71,7 @@ it('es idempotente: una segunda llamada devuelve el mismo Payment', function () 
 });
 
 it('usa merchant_trade_no único por orden', function () {
-    $order = makeOrder();
+    $order = makeBinanceOrder();
 
     app(CreateBinanceOrderAction::class)->execute($order, 'x', 'y');
 
