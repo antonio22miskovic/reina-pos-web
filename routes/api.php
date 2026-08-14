@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\LicenseController;
 use App\Http\Controllers\Api\TrackingController;
 use Illuminate\Support\Facades\Route;
 
@@ -8,8 +10,31 @@ use Illuminate\Support\Facades\Route;
 | Prefijo: /api (definido por RouteServiceProvider).
 */
 
+// === Tracking público (landing) ===
 Route::post('/tracking/events', [TrackingController::class, 'store'])
     ->name('tracking.events.store');
 
-// Las rutas autenticadas se agregarán en la Fase 2 (auth + trial).
-Route::middleware('auth:sanctum')->get('/user', fn ($request) => $request->user());
+// === Autenticación ===
+Route::prefix('auth')->name('auth.')->group(function () {
+    Route::post('/register', [AuthController::class, 'register'])->name('register');
+    Route::post('/login',    [AuthController::class, 'login'])->name('login');
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+        Route::get('/me',      [AuthController::class, 'me'])->name('me');
+    });
+});
+
+// === Rutas autenticadas (sin requirement de licencia) ===
+Route::middleware('auth:sanctum')->prefix('me')->name('me.')->group(function () {
+    Route::get('/license', [LicenseController::class, 'me'])->name('license');
+});
+
+// === Rutas autenticadas + con licencia activa ===
+// Las rutas que requieren licencia vigente se registran en próximas fases:
+//  - /billing/* (upgrade de plan, gestión de pagos)
+//  - /downloads/* (magic link al .exe — Fase 7)
+// Por ahora dejamos un grupo vacío como placeholder documentado.
+Route::middleware(['auth:sanctum', 'license'])->prefix('app')->name('app.')->group(function () {
+    // Placeholder — se llena en Fases 3-7.
+});
