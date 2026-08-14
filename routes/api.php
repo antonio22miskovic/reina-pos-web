@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LicenseController;
+use App\Http\Controllers\Api\PlanController;
 use App\Http\Controllers\Api\TrackingController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,6 +14,12 @@ use Illuminate\Support\Facades\Route;
 // === Tracking público (landing) ===
 Route::post('/tracking/events', [TrackingController::class, 'store'])
     ->name('tracking.events.store');
+
+// === Catálogo público de planes ===
+Route::prefix('plans')->name('plans.')->group(function () {
+    Route::get('/',         [PlanController::class, 'index'])->name('index');
+    Route::get('/{code}',   [PlanController::class, 'show'])->name('show');
+});
 
 // === Autenticación ===
 Route::prefix('auth')->name('auth.')->group(function () {
