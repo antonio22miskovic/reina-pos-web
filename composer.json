@@ -14,7 +14,8 @@
         "livewire/livewire": "^3.4",
         "livewire/volt": "^1.0",
         "pragmarx/google2fa-laravel": "^3.0",
-        "spatie/laravel-permission": "^6.25"
+        "spatie/laravel-permission": "^6.25",
+        "stripe/stripe-php": "^21.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",

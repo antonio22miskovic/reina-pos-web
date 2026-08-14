@@ -58,6 +58,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Feature flags de pagos
+    |--------------------------------------------------------------------------
+    | live=false (default en dev/CI): los SDKs NO llaman a APIs reales. Las
+    | Actions devuelven URLs/clientes deterministas para tests.
+    | live=true: SDKs en modo productivo (claves desde env).
+    */
+    'payments' => [
+        'live' => (bool) env('REINA_PAYMENTS_LIVE', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Pagos manuales — Pago Móvil / Zelle
     |--------------------------------------------------------------------------
     */
