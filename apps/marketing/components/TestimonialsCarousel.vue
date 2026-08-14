@@ -1,5 +1,5 @@
 <template>
-  <section class="section bg-reina-dark-50">
+  <section class="section bg-surface-100">
     <div class="container-page">
       <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
         <span class="eyebrow reveal">Comercios que ya escalaron</span>
@@ -24,16 +24,16 @@
               <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.447a1 1 0 00-1.176 0l-3.366 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
             </svg>
           </div>
-          <blockquote class="text-reina-dark-700 leading-relaxed mb-6">
+          <blockquote class="text-reina-primary-800 leading-relaxed mb-6">
             "{{ t.quote }}"
           </blockquote>
-          <footer class="flex items-center gap-3 pt-4 border-t border-reina-dark-100">
+          <footer class="flex items-center gap-3 pt-4 border-t border-surface-200">
             <div class="h-10 w-10 rounded-full bg-reina-gradient flex items-center justify-center text-white font-bold">
               {{ t.initials }}
             </div>
             <div>
-              <div class="font-semibold text-reina-dark-900 text-sm">{{ t.name }}</div>
-              <div class="text-xs text-reina-dark-500">{{ t.business }}</div>
+              <div class="font-semibold text-reina-primary-900 text-sm">{{ t.name }}</div>
+              <div class="text-xs text-reina-primary-600">{{ t.business }}</div>
             </div>
           </footer>
         </article>
@@ -46,7 +46,7 @@
           type="button"
           :aria-label="`Ir al testimonio ${i + 1}`"
           class="h-2 rounded-full transition-all duration-300"
-          :class="i === activeIndex ? 'w-8 bg-reina-primary-700' : 'w-2 bg-reina-dark-300'"
+          :class="i === activeIndex ? 'w-8 bg-reina-accent-500' : 'w-2 bg-surface-400'"
           @click="scrollTo(i)"
         />
       </div>
@@ -92,7 +92,6 @@ const scrollTo = (i: number) => {
   el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' })
 }
 
-// Auto-advance cada 6s solo si no hay reduced-motion.
 let autoId: ReturnType<typeof setInterval> | null = null
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return

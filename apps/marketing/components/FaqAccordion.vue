@@ -17,14 +17,14 @@
           @toggle="onToggle($event, i)"
         >
           <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer list-none">
-            <h3 class="font-display font-bold text-reina-dark-900 text-base sm:text-lg">{{ item.q }}</h3>
-            <span class="shrink-0 h-8 w-8 rounded-full bg-reina-primary-100 flex items-center justify-center transition-transform duration-300 group-open:rotate-45">
-              <svg class="w-4 h-4 text-reina-primary-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <h3 class="font-display font-bold text-reina-primary-900 text-base sm:text-lg">{{ item.q }}</h3>
+            <span class="shrink-0 h-8 w-8 rounded-full bg-reina-accent-100 flex items-center justify-center transition-transform duration-300 group-open:rotate-45">
+              <svg class="w-4 h-4 text-reina-accent-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
               </svg>
             </span>
           </summary>
-          <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-reina-dark-600 leading-relaxed">
+          <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-reina-primary-800 leading-relaxed">
             {{ item.a }}
           </div>
         </details>

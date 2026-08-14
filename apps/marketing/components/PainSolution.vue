@@ -15,23 +15,22 @@
           class="reveal card p-6 sm:p-8 hover:shadow-reina-glow transition-shadow duration-300"
           :class="`reveal-delay-${i + 1}`"
         >
-          <div class="h-12 w-12 rounded-xl bg-red-100 flex items-center justify-center mb-5">
-            <component :is="pain.icon" class="w-6 h-6 text-red-600" aria-hidden="true" />
+          <div class="h-12 w-12 rounded-xl bg-reina-accent-100 flex items-center justify-center mb-5">
+            <component :is="pain.icon" class="w-6 h-6 text-reina-accent-700" aria-hidden="true" />
           </div>
-          <h3 class="font-display text-xl font-bold text-reina-dark-900 mb-2">{{ pain.title }}</h3>
-          <p class="text-reina-dark-600 leading-relaxed">{{ pain.description }}</p>
+          <h3 class="font-display text-xl font-bold text-reina-primary-900 mb-2">{{ pain.title }}</h3>
+          <p class="text-reina-primary-800 leading-relaxed">{{ pain.description }}</p>
         </div>
       </div>
 
-      <!-- Separador / solución -->
       <div class="reveal mt-16 sm:mt-20 max-w-3xl mx-auto text-center">
         <div class="inline-flex h-14 w-14 rounded-2xl bg-reina-gradient items-center justify-center shadow-reina-glow mb-5">
           <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 class="h3 text-reina-dark-900">
-          <span class="gradient-text">Reina POS</span> corre local en tu equipo: caja instantánea, inventario sincronizado y reportes en vivo.
+        <h3 class="h3 text-reina-primary-900">
+          <span class="text-reina-accent-600">Reina POS</span> corre local en tu equipo: caja instantánea, inventario sincronizado y reportes en vivo.
         </h3>
       </div>
     </div>
@@ -52,20 +51,8 @@ const IconChart = () => h('svg', { fill: 'none', viewBox: '0 0 24 24', stroke: '
 ])
 
 const pains = [
-  {
-    title: 'Tu caja se queda lenta',
-    description: 'Perdés tiempo contando lo que ya vendiste. La fila crece y tus clientes se van.',
-    icon: IconClock,
-  },
-  {
-    title: 'No sabés qué tenés',
-    description: 'Inventario desactualizado, productos que se pierden sin que te enteres.',
-    icon: IconBox,
-  },
-  {
-    title: 'Ganancias a ciegas',
-    description: 'Nunca sabés cuánto ganaste hasta que es tarde y ya no podés hacer nada.',
-    icon: IconChart,
-  },
+  { title: 'Tu caja se queda lenta', description: 'Perdés tiempo contando lo que ya vendiste. La fila crece y tus clientes se van.', icon: IconClock },
+  { title: 'No sabés qué tenés', description: 'Inventario desactualizado, productos que se pierden sin que te enteres.', icon: IconBox },
+  { title: 'Ganancias a ciegas', description: 'Nunca sabés cuánto ganaste hasta que es tarde y ya no podés hacer nada.', icon: IconChart },
 ]
 </script>

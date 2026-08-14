@@ -1,32 +1,28 @@
 <template>
-  <section class="relative overflow-hidden">
-    <!-- Fondo mesh gradient -->
-    <div class="absolute inset-0 bg-reina-mesh pointer-events-none" aria-hidden="true" />
-
-    <!-- Blobs decorativos con parallax sutil -->
+  <section class="relative overflow-hidden bg-reina-primary-900 text-surface-100">
+    <!-- Decoración de fondo -->
+    <div class="absolute inset-0 bg-reina-mesh pointer-events-none opacity-50" aria-hidden="true" />
     <div
-      ref="blob1"
-      class="absolute top-20 -left-20 w-72 h-72 bg-reina-primary-300 rounded-full mix-blend-multiply opacity-40 blur-3xl pointer-events-none"
+      class="absolute top-32 -left-20 w-72 h-72 bg-reina-accent-500 rounded-full opacity-15 blur-3xl pointer-events-none"
       aria-hidden="true"
     />
     <div
-      ref="blob2"
-      class="absolute top-40 -right-20 w-80 h-80 bg-reina-accent-300 rounded-full mix-blend-multiply opacity-40 blur-3xl pointer-events-none"
+      class="absolute bottom-32 -right-20 w-96 h-96 bg-reina-accent-400 rounded-full opacity-10 blur-3xl pointer-events-none"
       aria-hidden="true"
     />
 
     <div class="container-page relative pt-16 sm:pt-24 lg:pt-32 pb-20 sm:pb-28">
       <div class="max-w-4xl mx-auto text-center">
-        <span class="eyebrow reveal">Software de punto de venta · Licencia de por vida</span>
+        <span class="eyebrow reveal text-reina-accent-400">Software de punto de venta · Licencia de por vida</span>
 
-        <h1 class="h1 reveal reveal-delay-1 mt-4">
+        <h1 class="h1 reveal reveal-delay-1 mt-4 text-white">
           Cobra en
           <span class="gradient-text">3 segundos.</span><br />
           Inventario exacto al instante.<br />
           <span class="block mt-2">Reportes que sí te dicen cuánto ganaste hoy.</span>
         </h1>
 
-        <p class="lead reveal reveal-delay-2 mt-6 sm:mt-8 max-w-2xl mx-auto">
+        <p class="lead reveal reveal-delay-2 mt-6 sm:mt-8 max-w-2xl mx-auto text-surface-200">
           Software de punto de venta con licencia de por vida. Sin suscripciones, sin sorpresas.
           Cobra rápido, controla tu inventario y entiende tu negocio en tiempo real.
         </p>
@@ -51,15 +47,15 @@
           </a>
         </div>
 
-        <p class="reveal reveal-delay-4 mt-6 text-sm text-reina-dark-500">
+        <p class="reveal reveal-delay-4 mt-6 text-sm text-surface-300">
           ✓ Pago único · ✓ 30 días de prueba · ✓ Soporte en español
         </p>
       </div>
 
-      <!-- Demo visual placeholder (será reemplazado por el video real) -->
+      <!-- Demo visual placeholder -->
       <div class="reveal reveal-delay-4 mt-12 sm:mt-16 max-w-5xl mx-auto">
-        <div class="card overflow-hidden border-reina-dark-100 bg-reina-dark-900 shadow-reina-card">
-          <div class="aspect-video flex items-center justify-center bg-reina-gradient-soft relative">
+        <div class="card overflow-hidden border-reina-primary-800 bg-reina-primary-950 shadow-reina-card">
+          <div class="aspect-video flex items-center justify-center bg-reina-primary-900 relative">
             <DemoInteractive />
           </div>
         </div>
@@ -77,7 +73,7 @@ const trackCta = (ctaId: string) => {
   track({ event_name: 'cta_click', properties: { cta_id: ctaId, location: 'hero' } })
 }
 
-// Parallax sutil solo en desktop y solo si el usuario no pidió reduced-motion.
+// Parallax sutil — deshabilitado en mobile y reduce-motion.
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (window.innerWidth < 768) return

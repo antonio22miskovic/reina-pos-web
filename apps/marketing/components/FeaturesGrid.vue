@@ -1,5 +1,5 @@
 <template>
-  <section id="features" class="section bg-reina-gradient-soft">
+  <section id="features" class="section bg-surface-100">
     <div class="container-page">
       <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
         <span class="eyebrow reveal">Todo lo que necesitás</span>
@@ -18,11 +18,11 @@
           class="reveal card p-6 sm:p-7 hover:shadow-reina-glow hover:-translate-y-1 transition-all duration-300"
           :class="`reveal-delay-${(i % 4) + 1}`"
         >
-          <div class="h-12 w-12 rounded-xl bg-reina-primary-100 flex items-center justify-center mb-5">
-            <component :is="feature.icon" class="w-6 h-6 text-reina-primary-700" aria-hidden="true" />
+          <div class="h-12 w-12 rounded-xl bg-reina-primary-900 flex items-center justify-center mb-5 shadow-reina-glow">
+            <component :is="feature.icon" class="w-6 h-6 text-reina-accent-400" aria-hidden="true" />
           </div>
-          <h3 class="font-display text-xl font-bold text-reina-dark-900 mb-2">{{ feature.title }}</h3>
-          <p class="text-reina-dark-600 leading-relaxed text-sm sm:text-base">{{ feature.description }}</p>
+          <h3 class="font-display text-xl font-bold text-reina-primary-900 mb-2">{{ feature.title }}</h3>
+          <p class="text-reina-primary-800 leading-relaxed text-sm sm:text-base">{{ feature.description }}</p>
         </div>
       </div>
     </div>
