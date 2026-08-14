@@ -20,7 +20,8 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'description', content: 'Software de punto de venta con licencia de por vida. Cobra en 3 segundos, controla tu inventario y obtén reportes en tiempo real. Sin suscripciones.' },
-        { name: 'theme-color', content: '#6d28d9' },
+        { name: 'theme-color', content: '#0E1B3A' },
+        { name: 'msapplication-TileColor', content: '#0E1B3A' },
         { name: 'format-detection', content: 'telephone=no' },
 
         // Open Graph
@@ -42,7 +43,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap',
         },
       ],
     },
