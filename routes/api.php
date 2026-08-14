@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LicenseController;
+use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PlanController;
 use App\Http\Controllers\Api\TrackingController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,12 @@ Route::prefix('auth')->name('auth.')->group(function () {
 // === Rutas autenticadas (sin requirement de licencia) ===
 Route::middleware('auth:sanctum')->prefix('me')->name('me.')->group(function () {
     Route::get('/license', [LicenseController::class, 'me'])->name('license');
+});
+
+// === Órdenes (requieren auth, NO requieren licencia activa) ===
+Route::middleware(['auth:sanctum', 'idempotency'])->prefix('orders')->name('orders.')->group(function () {
+    Route::post('/',       [OrderController::class, 'store'])->name('store');
+    Route::get('/{id}',    [OrderController::class, 'show'])->name('show');
 });
 
 // === Rutas autenticadas + con licencia activa ===
