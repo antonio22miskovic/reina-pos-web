@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: reina-posgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: reina_pos_web
+      POSTGRES_USER: reina
+      POSTGRES_PASSWORD: reina
+    ports:
+      - "5432:5432"
+    volumes:
+      - reina-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reina -d reina_pos_web"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  reina-postgres-data:
