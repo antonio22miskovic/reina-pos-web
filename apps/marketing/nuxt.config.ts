@@ -63,14 +63,10 @@ export default defineNuxtConfig({
     payloadExtraction: false,
   },
 
-  vite: {
-    css: {
-      postcss: {
-        plugins: {
-          tailwindcss: {},
-          autoprefixer: {},
-        },
-      },
+  postcss: {
+    plugins: {
+      tailwindcss: {},
+      autoprefixer: {},
     },
   },
 })
