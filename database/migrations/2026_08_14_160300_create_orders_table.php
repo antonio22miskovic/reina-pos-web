@@ -18,10 +18,11 @@ return new class extends Migration
             $table->unsignedInteger('amount_cents');
             $table->string('currency', 3)->default('USD');
             $table->string('status', 16);
-            $table->string('idempotency_key')->nullable()->unique();
+            $table->string('idempotency_key')->nullable();
             $table->timestamp('paid_at')->nullable();
             $table->timestamps();
 
+            $table->unique(['user_id', 'idempotency_key']);
             $table->index(['user_id', 'status']);
         });
     }

@@ -65,5 +65,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'license' => \App\Http\Middleware\EnsureLicense::class,
+        'idempotency' => \App\Http\Middleware\IdempotencyKey::class,
     ];
 }
