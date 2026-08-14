@@ -46,7 +46,7 @@ it('rechaza registro con password corto (422)', function () {
         'email'    => 'ana@example.com',
         'password' => '123',
     ])->assertStatus(422)
-      ->assertJsonPath('success', false);
+      ->assertJsonValidationErrors(['password']);
 });
 
 it('rechaza registro con email inválido (422)', function () {
