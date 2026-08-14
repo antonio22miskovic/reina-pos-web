@@ -80,12 +80,9 @@
           <p class="text-sm text-reina-dark-600 mb-4">
             Comprá la licencia de por vida y te bonificamos los días restantes del trial.
           </p>
-          <button type="button" class="btn-primary" disabled>
-            Próximamente: pagar licencia
-          </button>
-          <p class="mt-2 text-xs text-reina-dark-500">
-            Disponible en Fase 3.
-          </p>
+          <NuxtLink to="/billing/upgrade" class="btn-primary inline-flex">
+            Comprar licencia de por vida
+          </NuxtLink>
         </div>
       </div>
 

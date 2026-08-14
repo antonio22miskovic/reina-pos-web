@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PlanController;
 use App\Http\Controllers\Api\TrackingController;
+use App\Http\Controllers\Public\ConfigController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,12 @@ use Illuminate\Support\Facades\Route;
 // === Tracking público (landing) ===
 Route::post('/tracking/events', [TrackingController::class, 'store'])
     ->name('tracking.events.store');
+
+// === Config pública (sin auth) ===
+Route::prefix('public')->name('public.')->group(function () {
+    Route::get('/config',              [ConfigController::class, 'index'])->name('config');
+    Route::get('/bank-instructions',   [ConfigController::class, 'bankInstructions'])->name('bank-instructions');
+});
 
 // === Catálogo público de planes ===
 Route::prefix('plans')->name('plans.')->group(function () {
