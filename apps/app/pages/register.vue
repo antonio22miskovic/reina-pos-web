@@ -1,9 +1,9 @@
 <template>
   <AuthCard>
-    <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-reina-dark-900 mb-2">
+    <h1 class="font-display text-2xl sm:text-3xl font-bold text-reina-primary-900 mb-2">
       Crear cuenta
     </h1>
-    <p class="text-reina-dark-600 text-sm mb-6">
+    <p class="text-reina-primary-700 text-sm mb-6">
       30 días completos. Sin tarjeta de crédito.
     </p>
 
@@ -59,9 +59,9 @@
       </button>
     </form>
 
-    <p class="mt-6 text-center text-sm text-reina-dark-600">
+    <p class="mt-6 text-center text-sm text-reina-primary-700">
       ¿Ya tenés cuenta?
-      <NuxtLink to="/login" class="font-semibold text-reina-primary-700 hover:underline">
+      <NuxtLink to="/login" class="font-semibold text-reina-primary-700 hover:text-reina-accent-600 underline">
         Iniciar sesión
       </NuxtLink>
     </p>
