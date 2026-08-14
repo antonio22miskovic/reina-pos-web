@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LicenseController;
 use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PlanController;
 use App\Http\Controllers\Api\TrackingController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +43,13 @@ Route::middleware('auth:sanctum')->prefix('me')->name('me.')->group(function () 
 Route::middleware(['auth:sanctum', 'idempotency'])->prefix('orders')->name('orders.')->group(function () {
     Route::post('/',       [OrderController::class, 'store'])->name('store');
     Route::get('/{id}',    [OrderController::class, 'show'])->name('show');
+});
+
+// === Pagos (requieren auth, NO requieren licencia activa — son el camino para obtenerla) ===
+Route::middleware('auth:sanctum')->prefix('payments')->name('payments.')->group(function () {
+    Route::post('/stripe', [PaymentController::class, 'stripe'])->name('stripe');
+    Route::post('/binance', [PaymentController::class, 'binance'])->name('binance');
+    Route::post('/manual', [PaymentController::class, 'manual'])->name('manual');
 });
 
 // === Rutas autenticadas + con licencia activa ===
