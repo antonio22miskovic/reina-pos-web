@@ -11,57 +11,65 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Paleta Reina — violeta profundo + dorado acento.
-        // CSS custom properties para modo claro/oscuro futuro.
+        // Marca Reina — Navy profundo + Oro del logo (#C59B3C exacto).
         'reina-primary': {
-          50:  '#f5f3ff',
-          100: '#ede9fe',
-          200: '#ddd6fe',
-          300: '#c4b5fd',
-          400: '#a78bfa',
-          500: '#8b5cf6',
-          600: '#7c3aed',
-          700: '#6d28d9', // brand principal
-          800: '#5b21b6',
-          900: '#4c1d95',
-          950: '#2e1065',
+          DEFAULT: '#0E1B3A', // deep navy — base de marca
+          50:  '#E8EBF3',
+          100: '#C7CFE0',
+          200: '#9FAFCC',
+          300: '#778FB8',
+          400: '#4F6FA4',
+          500: '#1A2B5C', // navy medio — hover/active
+          600: '#142247',
+          700: '#0E1B3A', // base
+          800: '#0A1429',
+          900: '#060B1F', // casi negro navy
+          950: '#02040C',
         },
         'reina-accent': {
-          50:  '#fffbeb',
-          100: '#fef3c7',
-          200: '#fde68a',
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-          700: '#b45309',
+          DEFAULT: '#C59B3C', // oro del logo — EXACTO
+          50:  '#FBF6E9',
+          100: '#F5D58A', // oro muy claro — fondos suaves
+          200: '#EFCB6B',
+          300: '#E8C25C',
+          400: '#E0B85C', // oro claro — hover
+          500: '#C59B3C', // base
+          600: '#A8842F',
+          700: '#8B6D26',
+          800: '#6E561E',
+          900: '#503E15',
+          950: '#33270D',
         },
-        'reina-dark': {
-          50:  '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
+        'surface': {
+          DEFAULT: '#F8F8F5',
+          50:  '#FDFDFB',
+          100: '#F8F8F5',
+          200: '#EFEFEC',
+          300: '#E3E3DE',
+          400: '#C7C7C0',
+          500: '#A8A89F',
+          600: '#88887E',
+          700: '#686860',
+          800: '#484840',
+          900: '#282820',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', 'Georgia', '"Times New Roman"', 'serif'],
       },
       backgroundImage: {
-        'reina-gradient': 'linear-gradient(135deg, #6d28d9 0%, #8b5cf6 50%, #f59e0b 100%)',
-        'reina-gradient-soft': 'linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%)',
-        'reina-mesh': 'radial-gradient(at 0% 0%, #ede9fe 0%, transparent 50%), radial-gradient(at 100% 100%, #fef3c7 0%, transparent 50%)',
+        // Gradiente principal: navy → navy → oro (premium).
+        'reina-gradient': 'linear-gradient(135deg, #0E1B3A 0%, #1A2B5C 50%, #C59B3C 100%)',
+        // Gradiente suave de fondo para hero: cream → blanco cálido.
+        'reina-gradient-soft': 'linear-gradient(180deg, #FBF6E9 0%, #F8F8F5 100%)',
+        // Mesh: navy muy sutil + oro muy sutil en esquinas.
+        'reina-mesh': 'radial-gradient(at 0% 0%, rgba(14, 27, 58, 0.04) 0%, transparent 50%), radial-gradient(at 100% 100%, rgba(197, 155, 60, 0.08) 0%, transparent 50%)',
       },
       boxShadow: {
-        'reina-glow': '0 0 60px -10px rgba(109, 40, 217, 0.4)',
-        'reina-card': '0 10px 40px -15px rgba(15, 23, 42, 0.15)',
+        'reina-glow': '0 0 60px -10px rgba(197, 155, 60, 0.45)',
+        'reina-card': '0 10px 40px -15px rgba(14, 27, 58, 0.18)',
+        'reina-glow-strong': '0 0 80px -10px rgba(197, 155, 60, 0.7)',
       },
       animation: {
         'fade-up': 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
