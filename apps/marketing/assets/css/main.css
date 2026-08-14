@@ -11,14 +11,14 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white text-reina-dark-900 font-sans antialiased;
+    @apply bg-surface-100 text-reina-primary-900 font-sans antialiased;
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-tight;
   }
   ::selection {
-    @apply bg-reina-primary-200 text-reina-primary-900;
+    @apply bg-reina-accent-100 text-reina-primary-900;
   }
 }
 
@@ -26,54 +26,95 @@
    Components
    ============================================================ */
 @layer components {
+  /* Botones ================================================ */
+
+  /* Botón primario: dorado sólido sobre navy — el CTA principal. */
+  .btn-primary {
+    @apply btn bg-reina-accent-500 text-reina-primary-900 font-bold
+           hover:bg-reina-accent-400 active:bg-reina-accent-600
+           shadow-reina-glow hover:shadow-reina-glow-strong hover:-translate-y-0.5
+           focus:ring-reina-accent-200;
+  }
+
+  /* Botón secundario: outline dorado sobre fondo claro. */
+  .btn-secondary {
+    @apply btn bg-transparent text-reina-primary-700 border-2 border-reina-accent-500
+           hover:bg-reina-accent-500 hover:text-reina-primary-900;
+  }
+
+  /* Botón ghost: sutil, para acciones terciarias. */
+  .btn-ghost {
+    @apply btn bg-transparent text-reina-primary-700 hover:bg-reina-primary-50;
+  }
+
+  /* Botón oscuro: navy sólido, para CTAs en fondos claros. */
+  .btn-dark {
+    @apply btn bg-reina-primary-700 text-white hover:bg-reina-primary-800
+           shadow-reina-card;
+  }
+
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-base
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-base
            transition-all duration-200 ease-out
-           focus:outline-none focus:ring-4 focus:ring-reina-primary-300
+           focus:outline-none focus:ring-4
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
-  .btn-primary {
-    @apply btn bg-reina-primary-700 text-white hover:bg-reina-primary-800
-           shadow-reina-glow hover:shadow-[0_0_80px_-10px_rgba(109,40,217,0.6)] hover:-translate-y-0.5;
-  }
-  .btn-secondary {
-    @apply btn bg-white text-reina-primary-700 border-2 border-reina-primary-200
-           hover:border-reina-primary-700 hover:bg-reina-primary-50;
-  }
-  .btn-ghost {
-    @apply btn bg-transparent text-reina-dark-700 hover:bg-reina-dark-100;
-  }
-  .container-page {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
-  .section {
-    @apply py-16 sm:py-20 lg:py-28;
-  }
+
+  /* Tipografía ================================================ */
+
   .eyebrow {
-    @apply inline-block text-xs sm:text-sm font-bold uppercase tracking-widest text-reina-primary-700 mb-3;
+    @apply inline-block text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-reina-accent-600 mb-3;
   }
+
   .h1 {
-    @apply text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1];
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05];
   }
   .h2 {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.1];
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1];
   }
   .h3 {
     @apply text-2xl sm:text-3xl font-bold leading-tight;
   }
   .lead {
-    @apply text-lg sm:text-xl text-reina-dark-600 leading-relaxed;
+    @apply text-lg sm:text-xl text-reina-primary-800 leading-relaxed;
   }
+
+  /* Layout ================================================ */
+
+  .container-page {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
   .card {
-    @apply bg-white rounded-2xl border border-reina-dark-100 shadow-reina-card;
+    @apply bg-white rounded-2xl border border-surface-300 shadow-reina-card;
+  }
+
+  /* Efectos decorativos ================================================ */
+
+  /* Texto con gradiente navy → oro (resaltado sutil, no chillón). */
+  .gradient-text {
+    @apply bg-gradient-to-r from-reina-primary-700 via-reina-primary-600 to-reina-accent-600 bg-clip-text text-transparent;
+  }
+
+  /* Texto dorado para acentos cortos. */
+  .text-gold {
+    @apply text-reina-accent-600;
+  }
+
+  /* Fondo navy con texto claro para secciones oscuras. */
+  .surface-dark {
+    @apply bg-reina-primary-900 text-surface-100;
   }
 }
 
 /* ============================================================
-   Utilities
+   Utilities — animaciones reveal on scroll
    ============================================================ */
 @layer utilities {
-  /* Animación inicial: oculto, se revela con useScrollReveal */
   .reveal {
     opacity: 0;
     transform: translateY(24px);
@@ -88,13 +129,9 @@
   .reveal-delay-2 { transition-delay: 0.16s; }
   .reveal-delay-3 { transition-delay: 0.24s; }
   .reveal-delay-4 { transition-delay: 0.32s; }
-
-  .gradient-text {
-    @apply bg-reina-gradient bg-clip-text text-transparent;
-  }
 }
 
-/* Reduced motion — accesibilidad */
+/* Accesibilidad — respetar reduce-motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
