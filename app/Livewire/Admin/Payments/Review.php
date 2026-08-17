@@ -45,7 +45,7 @@ class Review extends Component
 
     public function switchToReject(): void
     {
-        $this->authorize(['super_admin', 'finance']);
+        $this->checkActorRole(['super_admin', 'finance']);
         $this->mode = 'reject';
         $this->reviewNote = '';
     }
@@ -60,7 +60,7 @@ class Review extends Component
     {
         /** @var User $actor */
         $actor = Auth::user();
-        $this->authorize(['super_admin', 'finance']);
+        $this->checkActorRole(['super_admin', 'finance']);
 
         app(ApproveManualPaymentAction::class)->execute($this->payment, $actor, 'Aprobado por ' . $actor->email);
 
@@ -73,7 +73,7 @@ class Review extends Component
     {
         /** @var User $actor */
         $actor = Auth::user();
-        $this->authorize(['super_admin', 'finance']);
+        $this->checkActorRole(['super_admin', 'finance']);
 
         try {
             app(RejectPaymentAction::class)->execute($this->payment, $actor, $this->reviewNote);
@@ -87,17 +87,16 @@ class Review extends Component
         $this->closeModal();
     }
 
-    #[On('close-modal')]
-    public function closeModal(): void
-    {
-        $this->dispatch('close-review-modal');
-    }
-
-    private function authorize(array $roles): void
+    private function checkActorRole(array $roles): void
     {
         /** @var User|null $user */
         $user = Auth::user();
-        if (!$user || !$user->hasAnyRole($roles)) {
+        if (!$user) {
+            abort(403, 'Sin sesión.');
+        }
+        // Re-fetch desde DB para evitar cache stale de roles en pruebas.
+        $user->unsetRelation('roles');
+        if (!$user->hasAnyRole($roles)) {
             abort(403, 'No tenés permiso para aprobar o rechazar pagos.');
         }
     }
