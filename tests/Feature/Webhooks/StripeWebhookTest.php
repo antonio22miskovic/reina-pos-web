@@ -39,13 +39,15 @@ function makeStripePayment(): Payment
     ]);
 }
 
-function signStripePayload(string $payload, int $timestamp = null): string
-{
-    $timestamp = $timestamp ?? time();
-    $secret = config('reina.gateways.stripe.webhook_secret');
-    $signed = $timestamp . '.' . $payload;
-    $signature = hash_hmac('sha256', $signed, $secret);
-    return "t=$timestamp,v1=$signature";
+if (!function_exists('signStripePayload')) {
+    function signStripePayload(string $payload, int $timestamp = null): string
+    {
+        $timestamp = $timestamp ?? time();
+        $secret = config('reina.gateways.stripe.webhook_secret');
+        $signed = $timestamp . '.' . $payload;
+        $signature = hash_hmac('sha256', $signed, $secret);
+        return "t=$timestamp,v1=$signature";
+    }
 }
 
 /**
