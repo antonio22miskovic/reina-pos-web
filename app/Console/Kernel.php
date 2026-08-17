@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Reina: expira pagos manuales que superaron las 48h cada hora.
+        $schedule->command('reina:expire-pending-payments')->hourly();
     }
 
     /**
