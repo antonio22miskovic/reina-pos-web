@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PlanController;
 use App\Http\Controllers\Api\TrackingController;
+use App\Http\Controllers\Api\WebhookController;
 use App\Http\Controllers\Public\ConfigController;
 use Illuminate\Support\Facades\Route;
 
@@ -57,6 +58,12 @@ Route::middleware('auth:sanctum')->prefix('payments')->name('payments.')->group(
     Route::post('/stripe', [PaymentController::class, 'stripe'])->name('stripe');
     Route::post('/binance', [PaymentController::class, 'binance'])->name('binance');
     Route::post('/manual', [PaymentController::class, 'manual'])->name('manual');
+});
+
+// === Webhooks (públicos, sin auth — la seguridad viene de la firma criptográfica) ===
+Route::prefix('webhooks')->name('webhooks.')->group(function () {
+    Route::post('/stripe',  [WebhookController::class, 'stripe'])->name('stripe');
+    Route::post('/binance', [WebhookController::class, 'binance'])->name('binance');
 });
 
 // === Rutas autenticadas + con licencia activa ===
