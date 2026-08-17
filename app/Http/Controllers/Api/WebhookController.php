@@ -13,7 +13,6 @@ use App\Traits\ApiResponseTrait;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
-use Stripe\Webhook as StripeWebhook;
 
 /**
  * Endpoints públicos (sin auth) para webhooks de Stripe y Binance.
@@ -81,10 +80,10 @@ class WebhookController extends Controller
             $webhookEvent->update(['result' => 'ignored', 'processed_at' => now()]);
             return $this->success(message: 'Tipo de evento ignorado: ' . $eventType);
         } catch (OrderException $e) {
-            $webhookEvent->update(['result' => 'rejected: ' . $e->getMessage(), 'processed_at' => now()]);
+            $webhookEvent->update(['result' => $this->truncate('rejected: ' . $e->getMessage()), 'processed_at' => now()]);
             return $this->error(message: 'Rechazado: ' . $e->getMessage(), code: 422);
         } catch (\Throwable $e) {
-            $webhookEvent->update(['result' => 'error: ' . $e->getMessage(), 'processed_at' => now()]);
+            $webhookEvent->update(['result' => $this->truncate('error: ' . $e->getMessage()), 'processed_at' => now()]);
             Log::error('Stripe webhook error', ['event_id' => $eventId, 'error' => $e->getMessage()]);
             return $this->error(message: 'Error interno.', code: 500);
         }
@@ -100,13 +99,16 @@ class WebhookController extends Controller
         $nonce = $request->header('BinancePay-Nonce', '');
         $signature = $request->header('BinancePay-Certificate-Signature', '');
 
+        // Primero: ventana de tiempo (replay-attack protection). Aplica incluso si la firma es válida.
+        $ts = (int) $timestamp;
+        if (!$ts || abs(time() - ($ts / 1000)) > 300) {
+            Log::warning('Binance webhook: timestamp fuera de ventana', ['ts' => $timestamp, 'ip' => $request->ip()]);
+            return $this->error(message: 'Timestamp fuera de ventana.', code: 401);
+        }
+
         if (!$this->binanceClient->verifyWebhookSignature($timestamp, $nonce, $payload, $signature)) {
-            // Verificar también ventana de tiempo (±5min) para evitar replay attacks.
-            $ts = (int) $timestamp;
-            if (!$ts || abs(time() - ($ts / 1000)) > 300) {
-                Log::warning('Binance webhook: firma o timestamp inválido', ['ip' => $request->ip()]);
-                return $this->error(message: 'Firma inválida.', code: 401);
-            }
+            Log::warning('Binance webhook: firma inválida', ['ip' => $request->ip()]);
+            return $this->error(message: 'Firma inválida.', code: 401);
         }
 
         $event = json_decode($payload, true);
@@ -136,13 +138,21 @@ class WebhookController extends Controller
             $webhookEvent->update(['result' => 'ignored', 'processed_at' => now()]);
             return $this->success(message: 'Tipo de evento ignorado: ' . $eventType);
         } catch (OrderException $e) {
-            $webhookEvent->update(['result' => 'rejected: ' . $e->getMessage(), 'processed_at' => now()]);
+            $webhookEvent->update(['result' => $this->truncate('rejected: ' . $e->getMessage()), 'processed_at' => now()]);
             return $this->error(message: 'Rechazado: ' . $e->getMessage(), code: 422);
         } catch (\Throwable $e) {
-            $webhookEvent->update(['result' => 'error: ' . $e->getMessage(), 'processed_at' => now()]);
+            $webhookEvent->update(['result' => $this->truncate('error: ' . $e->getMessage()), 'processed_at' => now()]);
             Log::error('Binance webhook error', ['event_id' => $eventId, 'error' => $e->getMessage()]);
             return $this->error(message: 'Error interno.', code: 500);
         }
+    }
+
+    /**
+     * Trunca a 32 chars (límite de la columna `result` en `webhook_events`).
+     */
+    private function truncate(string $value): string
+    {
+        return mb_substr($value, 0, 32);
     }
 
     /**
