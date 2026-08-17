@@ -66,5 +66,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'license' => \App\Http\Middleware\EnsureLicense::class,
         'idempotency' => \App\Http\Middleware\IdempotencyKey::class,
+        'role' => \App\Http\Middleware\EnsureRole::class,
     ];
 }

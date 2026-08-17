@@ -35,6 +35,10 @@ class RouteServiceProvider extends ServiceProvider
 
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));
+
+            // Rutas admin (Livewire) — cargadas también bajo web middleware group.
+            Route::middleware('web')
+                ->group(base_path('routes/admin.php'));
         });
     }
 }
