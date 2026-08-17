@@ -62,4 +62,18 @@ class Payment extends Model
     {
         return $this->hasMany(Transaction::class);
     }
+
+    /**
+     * Etiqueta humana del gateway para mostrar en UIs y emails.
+     */
+    public function gatewayLabel(): string
+    {
+        return match ($this->gateway) {
+            self::GATEWAY_STRIPE     => 'Stripe',
+            self::GATEWAY_BINANCE    => 'Binance Pay',
+            self::GATEWAY_PAGO_MOVIL => 'Pago Móvil',
+            self::GATEWAY_ZELLE      => 'Zelle',
+            default                  => ucfirst($this->gateway),
+        };
+    }
 }

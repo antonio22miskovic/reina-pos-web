@@ -13,6 +13,9 @@ class Plan extends Model
 {
     use HasFactory;
 
+    public const TRIAL_KEY = 'trial';
+    public const LIFETIME_KEY = 'lifetime';
+
     protected $fillable = [
         'code',
         'name',
