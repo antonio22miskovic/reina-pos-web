@@ -6,7 +6,9 @@ use Exception;
 
 class AdminActionException extends Exception
 {
-    public static function reasonTooShort(int $min): self
+    public const REASON_MIN = 10;
+
+    public static function reasonTooShort(int $min = self::REASON_MIN): self
     {
         return new self(sprintf('La razón debe tener al menos %d caracteres.', $min));
     }
