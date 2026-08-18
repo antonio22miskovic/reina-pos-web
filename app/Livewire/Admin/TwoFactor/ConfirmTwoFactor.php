@@ -4,14 +4,14 @@ namespace App\Livewire\Admin\TwoFactor;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 use PragmaRX\Google2FA\Google2FA;
 
 /**
  * Modal que pide el código de 2FA cuando el admin ya tiene 2FA activado pero
  * la sesión actual no fue confirmada (cookie `2fa.remember` expirada o ausente).
  */
-class ConfirmTwoFactor extends Component
+class ConfirmTwoFactor extends AdminPage
 {
     public string $code = '';
     public string $recoveryCode = '';

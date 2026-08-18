@@ -12,7 +12,7 @@ use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
- * Modal Livewire para revisar (aprobar/rechazar) un pago manual.
+ * Modal Livewire (nested) para revisar (aprobar/rechazar) un pago manual.
  *
  * Permisos:
  *  - super_admin / finance: aprueban y rechazan.

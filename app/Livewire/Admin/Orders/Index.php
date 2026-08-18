@@ -4,10 +4,10 @@ namespace App\Livewire\Admin\Orders;
 
 use App\Models\Order;
 use Livewire\Attributes\Computed;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 use Livewire\WithPagination;
 
-class Index extends Component
+class Index extends AdminPage
 {
     use WithPagination;
 

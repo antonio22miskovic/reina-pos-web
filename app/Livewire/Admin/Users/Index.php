@@ -4,14 +4,14 @@ namespace App\Livewire\Admin\Users;
 
 use App\Models\User;
 use Livewire\Attributes\Computed;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 use Livewire\WithPagination;
 
 /**
  * Lista de usuarios admin con búsqueda, filtros y paginación.
  * Roles: super_admin y support ven; finance no (no le compete).
  */
-class Index extends Component
+class Index extends AdminPage
 {
     use WithPagination;
 

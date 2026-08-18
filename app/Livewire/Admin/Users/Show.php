@@ -7,12 +7,12 @@ use App\Actions\Admin\UnsuspendUserAction;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\On;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 
 /**
  * Vista de detalle de un usuario. Permite suspender / reactivar.
  */
-class Show extends Component
+class Show extends AdminPage
 {
     public User $user;
     public string $mode = 'view'; // view | suspend

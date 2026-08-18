@@ -6,14 +6,14 @@ use App\Models\License;
 use App\Models\Payment;
 use App\Models\TrackingEvent;
 use App\Models\User;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 
 /**
  * Dashboard de embudo con eventos de tracking + pagos + licencias.
  *
  * Métricas básicas — el embudo completo va en Fase 8 con más granularidad.
  */
-class Index extends Component
+class Index extends AdminPage
 {
     public function render()
     {

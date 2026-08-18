@@ -4,7 +4,7 @@ namespace App\Livewire\Admin\TwoFactor;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 use PragmaRX\Google2FA\Google2FA;
 
 /**
@@ -13,7 +13,7 @@ use PragmaRX\Google2FA\Google2FA;
  * Genera secret, muestra QR con la app authenticator, pide confirmación
  * de un código de 6 dígitos, y guarda el secret cifrado + los recovery codes.
  */
-class EnableTwoFactor extends Component
+class EnableTwoFactor extends AdminPage
 {
     public string $secret = '';
     public string $qrUrl = '';

@@ -5,10 +5,10 @@ namespace App\Livewire\Admin\Licenses;
 use App\Models\License;
 use App\Models\Plan;
 use Livewire\Attributes\Computed;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 use Livewire\WithPagination;
 
-class Index extends Component
+class Index extends AdminPage
 {
     use WithPagination;
 

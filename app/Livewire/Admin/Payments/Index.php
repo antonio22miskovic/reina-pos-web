@@ -8,7 +8,7 @@ use App\Notifications\NewManualPaymentAdminNotification;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Attributes\Computed;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 use Livewire\WithPagination;
 
 /**
@@ -17,7 +17,7 @@ use Livewire\WithPagination;
  * Lista `pending_review` ordenados por antigüedad. Super admin y finance
  * pueden aprobar/rechazar; support y viewer sólo ven.
  */
-class Index extends Component
+class Index extends AdminPage
 {
     use WithPagination;
 

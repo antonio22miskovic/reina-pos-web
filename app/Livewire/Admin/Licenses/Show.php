@@ -7,9 +7,9 @@ use App\Actions\Licensing\RevokeLicenseAction;
 use App\Models\License;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Livewire\Component;
+use App\Http\Livewire\AdminPage;
 
-class Show extends Component
+class Show extends AdminPage
 {
     public License $license;
     public string $mode = 'view';
