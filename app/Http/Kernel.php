@@ -67,5 +67,6 @@ class Kernel extends HttpKernel
         'license' => \App\Http\Middleware\EnsureLicense::class,
         'idempotency' => \App\Http\Middleware\IdempotencyKey::class,
         'role' => \App\Http\Middleware\EnsureRole::class,
+        '2fa.confirmed' => \App\Http\Middleware\EnsureTwoFactorConfirmed::class,
     ];
 }
