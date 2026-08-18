@@ -32,7 +32,10 @@ Route::middleware(['auth:sanctum', 'role:super_admin|finance|support|viewer', '2
         })->name('payments.index');
 
         // Placeholders Fase 6 — se completan en próximos commits de esta fase.
-        Route::view('/users', 'admin.placeholder')->name('users.index');
+        Route::view('/users', 'admin.users.index')->name('users.index');
+        Route::get('/users/{user}', function (\App\Models\User $user) {
+            return view('admin.users.show', compact('user'));
+        })->name('users.show');
         Route::view('/licenses', 'admin.placeholder')->name('licenses.index');
         Route::view('/orders', 'admin.placeholder')->name('orders.index');
         Route::view('/transactions', 'admin.placeholder')->name('transactions.index');
