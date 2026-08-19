@@ -19,6 +19,10 @@ use Illuminate\Support\Facades\Route;
 Route::post('/tracking/events', [TrackingController::class, 'store'])
     ->name('tracking.events.store');
 
+// === Descarga del instalador (público, validada por token) ===
+Route::get('/download/{token}', [\App\Http\Controllers\Api\DownloadController::class, 'show'])
+    ->name('download.show');
+
 // === Config pública (sin auth) ===
 Route::prefix('public')->name('public.')->group(function () {
     Route::get('/config',              [ConfigController::class, 'index'])->name('config');
@@ -45,6 +49,8 @@ Route::prefix('auth')->name('auth.')->group(function () {
 // === Rutas autenticadas (sin requirement de licencia) ===
 Route::middleware('auth:sanctum')->prefix('me')->name('me.')->group(function () {
     Route::get('/license', [LicenseController::class, 'me'])->name('license');
+    Route::get('/download-token', [\App\Http\Controllers\Api\OnboardingController::class, 'issueDownloadToken'])
+        ->name('download-token.issue');
 });
 
 // === Órdenes (requieren auth, NO requieren licencia activa) ===
