@@ -83,6 +83,19 @@
             Comprar licencia de por vida
           </NuxtLink>
         </div>
+
+        <!-- Fase 7: Primeros pasos (sólo para lifetime o trial activo) -->
+        <div v-if="license.is_lifetime || license.status === 'active'" class="mt-8 pt-6 border-t border-surface-200">
+          <h3 class="font-display font-bold text-reina-primary-900 mb-2">
+            ¿Listo para empezar?
+          </h3>
+          <p class="text-sm text-reina-primary-700 mb-4">
+            Seguimos estos 3 pasos para tener todo funcionando en menos de 10 minutos.
+          </p>
+          <NuxtLink to="/onboarding" class="btn-primary inline-flex">
+            Ver primeros pasos
+          </NuxtLink>
+        </div>
       </div>
 
       <div v-else class="card p-6 sm:p-8 text-center">
