@@ -14,6 +14,9 @@ class Kernel extends ConsoleKernel
     {
         // Reina: expira pagos manuales que superaron las 48h cada hora.
         $schedule->command('reina:expire-pending-payments')->hourly();
+
+        // Reina: envía D+3 y D+7 de onboarding todos los días a medianoche.
+        $schedule->command('reina:send-onboarding-emails')->dailyAt('00:00');
     }
 
     /**
