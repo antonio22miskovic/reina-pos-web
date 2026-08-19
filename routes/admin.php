@@ -20,9 +20,7 @@ Route::middleware(['auth:sanctum', 'role:super_admin|finance|support|viewer', '2
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::get('/', function () {
-            return view('admin.dashboard');
-        })->name('dashboard');
+        Route::get('/', \App\Livewire\Admin\Dashboard::class)->name('dashboard');
 
         Route::get('/payments', function () {
             return view('admin.payments');

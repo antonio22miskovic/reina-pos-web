@@ -8,9 +8,21 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/image',
     '@vueuse/nuxt',
+    '@nuxt/content',
   ],
 
   css: ['~/assets/css/main.css'],
+
+  content: {
+    documentDriven: false,
+    highlight: {
+      theme: 'github-dark',
+      preload: ['php', 'bash', 'json', 'yaml', 'vue', 'ts', 'js'],
+    },
+    markdown: {
+      anchorLinks: { depth: 4 },
+    },
+  },
 
   app: {
     head: {

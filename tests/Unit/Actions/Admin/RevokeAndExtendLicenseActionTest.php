@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\Licensing\ExtendTrialAction;
 use App\Actions\Licensing\RevokeLicenseAction;
+use App\Models\TrackingEvent;
 use App\Actions\Licensing\IssueTrialLicenseAction;
 use App\Domain\Exceptions\AdminActionException;
 use App\Models\AuditLog;

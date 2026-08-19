@@ -12,9 +12,11 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@nuxt/content": "^3.15.2",
     "@nuxt/image": "^1.8.1",
     "@vueuse/motion": "^2.2.6",
     "@vueuse/nuxt": "^11.3.0",
+    "better-sqlite3": "^12.11.1",
     "nuxt": "^3.14.1592",
     "vue": "^3.5.13",
     "vue-router": "^4.4.5"

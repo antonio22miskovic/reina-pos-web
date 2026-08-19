@@ -20,14 +20,15 @@ beforeEach(function () {
 
 it('renderiza el dashboard con embudo en vivo', function () {
     $user = User::factory()->create();
+    $planId = Plan::where('code', 'lifetime')->value('id');
     // visitor
     TrackingEvent::create(['anonymous_id' => 'a1', 'event_name' => 'page_view', 'properties' => [], 'created_at' => now()]);
     TrackingEvent::create(['anonymous_id' => 'a2', 'event_name' => 'page_view', 'properties' => [], 'created_at' => now()]);
     // registered
     TrackingEvent::create(['user_id' => $user->id, 'event_name' => 'register_completed', 'properties' => [], 'created_at' => now()]);
     // trialed
-    $order = Order::create(['user_id' => $user->id, 'plan_id' => 1, 'amount_cents' => 14900, 'currency' => 'USD', 'status' => 'pending']);
-    License::create(['user_id' => $user->id, 'plan_id' => 1, 'key' => 'k1', 'status' => 'lifetime', 'issued_at' => now(), 'expires_at' => null]);
+    $order = Order::create(['user_id' => $user->id, 'plan_id' => $planId, 'amount_cents' => 14900, 'currency' => 'USD', 'status' => 'pending']);
+    License::create(['user_id' => $user->id, 'plan_id' => $planId, 'key' => 'k1', 'status' => 'lifetime', 'issued_at' => now(), 'expires_at' => null]);
     // paid
     Payment::create(['order_id' => $order->id, 'gateway' => 'stripe', 'status' => 'paid', 'amount_cents' => 14900, 'currency' => 'USD', 'updated_at' => now(), 'gateway_payload' => ['session_id' => 'cs_x']]);
 

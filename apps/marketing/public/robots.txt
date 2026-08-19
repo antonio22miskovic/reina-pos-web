@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
-Disallow: /gracias
 Disallow: /admin
+Disallow: /api
+Disallow: /gracias
+Disallow: /billing/upgrade?retry_order=*
+Disallow: /blog?q=*
 
+# Sitemap
 Sitemap: https://reina-pos.com/sitemap.xml
