@@ -110,6 +110,19 @@ class ApprovePaymentAction
             // 6) Notificar al usuario (1 solo email combinado).
             if ($license) {
                 $user->notify(new PaymentApprovedNotification($payment, $order, $license));
+
+                // 7) Iniciar ciclo de onboarding: crear progreso + enviar D+0 inmediato.
+                \App\Models\OnboardingProgress::firstOrCreate(
+                    ['user_id' => $user->id, 'license_id' => $license->id],
+                    ['d0_sent_at' => now()],
+                );
+                $progress = \App\Models\OnboardingProgress::where('user_id', $user->id)
+                    ->where('license_id', $license->id)
+                    ->first();
+                if ($progress && $progress->d0_sent_at === null) {
+                    $progress->markD0Sent();
+                }
+                $user->notify(new \App\Notifications\OnboardingD0Notification($user, $license));
             }
 
             return [

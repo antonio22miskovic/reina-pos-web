@@ -13,7 +13,9 @@ use App\Models\Payment;
 use App\Models\Plan;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Notifications\OnboardingD0Notification;
 use App\Notifications\PaymentApprovedNotification;
+use App\Models\OnboardingProgress;
 use Illuminate\Support\Facades\Notification;
 
 beforeEach(function () {
@@ -78,6 +80,16 @@ it('happy path: marca payment paid, order paid, emite lifetime y notifica', func
     $log = AuditLog::where('action', 'payment.approved.stripe')->first();
     expect($log)->not->toBeNull();
     expect($log->target_id)->toBe($payment->id);
+
+    // Fase 7: hook D+0 de onboarding.
+    Notification::assertSentTo($user, OnboardingD0Notification::class);
+    $progress = OnboardingProgress::where('user_id', $user->id)
+        ->where('license_id', $result['license']->id)
+        ->first();
+    expect($progress)->not->toBeNull();
+    expect($progress->d0_sent_at)->not->toBeNull();
+    expect($progress->d3_sent_at)->toBeNull();
+    expect($progress->d7_sent_at)->toBeNull();
 });
 
 it('idempotente: si el pago ya está paid, no reprocesa', function () {
