@@ -56,6 +56,10 @@ it('happy path: rechaza pago y registra actor + email', function () {
     $log = AuditLog::where('action', 'payment.rejected.manual.pago_movil')->first();
     expect($log)->not->toBeNull();
     expect($log->actor_id)->toBe($admin->id);
+
+    // Fase 8: tracking server-side payment_rejected.
+    expect(\App\Models\TrackingEvent::where('event_name', 'payment_rejected')
+        ->where('user_id', $user->id)->exists())->toBeTrue();
 });
 
 it('rechaza gateways automáticos', function () {

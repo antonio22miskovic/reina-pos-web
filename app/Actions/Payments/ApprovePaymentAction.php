@@ -125,6 +125,19 @@ class ApprovePaymentAction
                 $user->notify(new \App\Notifications\OnboardingD0Notification($user, $license));
             }
 
+            // 8) Tracking server-side: payment_succeeded.
+            app(\App\Actions\Tracking\ServerSideTracker::class)->track(
+                eventName: 'payment_succeeded',
+                properties: [
+                    'gateway'     => $payment->gateway,
+                    'plan_code'   => $order->plan->code,
+                    'amount_cents' => $payment->amount_cents,
+                    'order_id'    => $order->id,
+                    'cohort_week' => \App\Actions\Tracking\ServerSideTracker::cohortWeek(),
+                ],
+                userId: $user->id,
+            );
+
             return [
                 'already_processed' => false,
                 'payment'           => $payment,

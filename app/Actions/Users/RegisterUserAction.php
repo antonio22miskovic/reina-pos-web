@@ -46,6 +46,24 @@ class RegisterUserAction
             $trial = app(IssueTrialLicenseAction::class);
             $license = $trial->execute($user);
 
+            // Tracking server-side: register_completed + trial_issued.
+            app(\App\Actions\Tracking\ServerSideTracker::class)->track(
+                eventName: 'register_completed',
+                properties: [
+                    'cohort_week' => \App\Actions\Tracking\ServerSideTracker::cohortWeek(),
+                    'email_domain' => substr($email, strpos($email, '@') + 1),
+                ],
+                userId: $user->id,
+            );
+            app(\App\Actions\Tracking\ServerSideTracker::class)->track(
+                eventName: 'trial_issued',
+                properties: [
+                    'license_id' => $license->id,
+                    'cohort_week' => \App\Actions\Tracking\ServerSideTracker::cohortWeek(),
+                ],
+                userId: $user->id,
+            );
+
             return [
                 'user'    => $user,
                 'license' => $license,

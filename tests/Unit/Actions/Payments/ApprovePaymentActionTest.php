@@ -90,6 +90,10 @@ it('happy path: marca payment paid, order paid, emite lifetime y notifica', func
     expect($progress->d0_sent_at)->not->toBeNull();
     expect($progress->d3_sent_at)->toBeNull();
     expect($progress->d7_sent_at)->toBeNull();
+
+    // Fase 8: tracking server-side payment_succeeded.
+    expect(\App\Models\TrackingEvent::where('event_name', 'payment_succeeded')
+        ->where('user_id', $user->id)->exists())->toBeTrue();
 });
 
 it('idempotente: si el pago ya está paid, no reprocesa', function () {

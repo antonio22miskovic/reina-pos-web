@@ -74,6 +74,16 @@ class RejectPaymentAction
                 $order->user->notify(new PaymentRejectedNotification($payment, $order, $note));
             }
 
+            // Tracking server-side.
+            app(\App\Actions\Tracking\ServerSideTracker::class)->track(
+                eventName: 'payment_rejected',
+                properties: [
+                    'gateway'   => $payment->gateway,
+                    'reason'    => $note,
+                ],
+                userId: $order?->user?->id,
+            );
+
             return $payment;
         });
     }

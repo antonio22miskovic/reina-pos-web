@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\Users\RegisterUserAction;
 use App\Domain\Exceptions\UserRegistrationException;
+use App\Models\TrackingEvent;
 use App\Models\License;
 use App\Models\Plan;
 use App\Models\User;
@@ -26,6 +27,10 @@ it('registra un usuario nuevo y emite su licencia trial', function () {
     expect($result['license'])->toBeInstanceOf(License::class);
     expect($result['license']->status)->toBe(License::STATUS_ACTIVE);
     expect($result['license']->plan->code)->toBe('trial');
+
+    // Fase 8: tracking server-side — register_completed + trial_issued.
+    expect(TrackingEvent::where('event_name', 'register_completed')->where('user_id', $result['user']->id)->exists())->toBeTrue();
+    expect(TrackingEvent::where('event_name', 'trial_issued')->where('user_id', $result['user']->id)->exists())->toBeTrue();
 });
 
 it('hashea la contraseña (no se guarda en texto plano)', function () {
