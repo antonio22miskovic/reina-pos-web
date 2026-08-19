@@ -17,6 +17,9 @@ class Kernel extends ConsoleKernel
 
         // Reina: envía D+3 y D+7 de onboarding todos los días a medianoche.
         $schedule->command('reina:send-onboarding-emails')->dailyAt('00:00');
+
+        // Reina: materializa cohortes del funnel semanalmente (domingos 02:00).
+        $schedule->command('reina:materialize-funnel-cohorts')->weeklyOn(0, '02:00');
     }
 
     /**
