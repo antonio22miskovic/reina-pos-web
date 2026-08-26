@@ -7,7 +7,8 @@
     "build": "nuxt build",
     "dev": "nuxt dev --port 3001",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@pinia/nuxt": "^0.5.5",
@@ -16,5 +17,8 @@
     "pinia": "^2.2.6",
     "uuid": "^11.1.1",
     "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
   }
 }
