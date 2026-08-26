@@ -13,8 +13,11 @@ export default defineCachedEventHandler(
       { loc: '/', changefreq: 'weekly', priority: 1.0 },
       { loc: '/precios', changefreq: 'weekly', priority: 0.9 },
       { loc: '/gracias', changefreq: 'monthly', priority: 0.3 },
+      { loc: '/blog', changefreq: 'weekly', priority: 0.7 },
       { loc: '/legal/terminos', changefreq: 'yearly', priority: 0.3 },
       { loc: '/legal/privacidad', changefreq: 'yearly', priority: 0.3 },
+      { loc: '/legal/cookies', changefreq: 'yearly', priority: 0.3 },
+      { loc: '/legal/reembolso', changefreq: 'yearly', priority: 0.3 },
     ]
 
     // Rutas del blog (de @nuxt/content).
