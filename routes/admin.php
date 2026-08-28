@@ -14,6 +14,7 @@ Route::middleware(['auth:sanctum', 'role:super_admin|finance|support|viewer'])
     ->group(function () {
         Route::get('/enable',  \App\Livewire\Admin\TwoFactor\EnableTwoFactor::class)->name('enable');
         Route::get('/confirm', \App\Livewire\Admin\TwoFactor\ConfirmTwoFactor::class)->name('confirm');
+        Route::get('/regenerate', \App\Livewire\Admin\TwoFactor\RegenerateRecoveryCodes::class)->name('regenerate');
     });
 
 Route::middleware(['auth:sanctum', 'role:super_admin|finance|support|viewer', '2fa.confirmed'])

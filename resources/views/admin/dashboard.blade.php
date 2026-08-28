@@ -14,6 +14,7 @@
                 <span class="w-2 h-2 rounded-full bg-green-500"></span>
                 2FA activo
             </span>
+            <a href="{{ route('admin.two-factor.regenerate') }}" class="text-xs text-reina-primary-700 hover:text-reina-accent-600 underline ml-2">Regenerar recovery codes</a>
         @endif
     </div>
 

@@ -101,49 +101,94 @@ class User extends Authenticatable
     }
 
     /**
-     * Verifica un recovery code y lo marca como usado.
+     * Verifica un recovery code contra los hashes almacenados y lo marca como usado.
      *
-     * @return bool true si el código es válido y aún no fue usado.
+     * Storage: `{"hashes": ["$2y$...", ...]}` — un solo uso, hasheado con bcrypt.
+     * Migración transparente: si detecta formato viejo (`{"code1": true, ...}`)
+     * lo regenera en el siguiente login transparente.
+     *
+     * @return bool true si el código era válido y aún no fue usado.
      */
     public function verifyRecoveryCode(string $code): bool
     {
-        $codes = $this->recoveryCodes();
         $code = strtolower(trim($code));
-        if (!isset($codes[$code])) return false;
-        unset($codes[$code]);
-        $this->two_factor_recovery_codes = encrypt(json_encode($codes));
-        $this->save();
-        return true;
+        if ($code === '') return false;
+
+        $stored = $this->decryptRecoveryCodes();
+
+        // Migración transparente: si quedó formato viejo (key=>true en plano), regenerar.
+        if ($this->isLegacyRecoveryFormat($stored)) {
+            $this->generateRecoveryCodes();
+            return false; // el código plaintext viejo ya no es válido; pedir regenerar.
+        }
+
+        $hashes = $stored['hashes'] ?? [];
+        foreach ($hashes as $i => $hash) {
+            if (\Illuminate\Support\Facades\Hash::check($code, $hash)) {
+                unset($hashes[$i]);
+                $stored['hashes'] = array_values($hashes);
+                $this->two_factor_recovery_codes = encrypt(json_encode($stored));
+                $this->save();
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
-     * Devuelve los recovery codes hasheados como array asociativo (codigo => true).
+     * Devuelve siempre `[]` por seguridad (no exponer hashes de la BD).
      *
-     * @return array<string, bool>
+     * @deprecated usar `decryptRecoveryCodes()` internamente.
      */
     public function recoveryCodes(): array
     {
-        if (empty($this->two_factor_recovery_codes)) return [];
-        $raw = decrypt($this->two_factor_recovery_codes);
-        return json_decode($raw, true) ?? [];
+        return [];
     }
 
     /**
-     * Genera y guarda un set nuevo de recovery codes.
+     * Genera y guarda un set nuevo de recovery codes hasheados (bcrypt).
      *
-     * @return array<int, string> Los 8 códigos en texto plano (mostrar UNA vez).
+     * @return array<int, string> Los 8 códigos en texto plano (mostrar UNA sola vez al admin).
      */
     public function generateRecoveryCodes(int $count = 8): array
     {
-        $codes = [];
+        $plainCodes = [];
+        $hashes = [];
         for ($i = 0; $i < $count; $i++) {
-            $codes[strtolower(bin2hex(random_bytes(5)))] = true;
+            $code = strtolower(bin2hex(random_bytes(5))); // 10 chars hex = 40 bits entropía
+            $plainCodes[] = $code;
+            $hashes[] = \Illuminate\Support\Facades\Hash::make($code);
         }
-        $this->two_factor_recovery_codes = encrypt(json_encode($codes));
+        $this->two_factor_recovery_codes = encrypt(json_encode(['hashes' => $hashes]));
         $this->save();
 
-        // Devolvemos como array simple (las keys son los códigos, los values son true).
-        return array_keys($codes);
+        return $plainCodes;
+    }
+
+    /**
+     * Lee y deserializa los recovery codes del campo encriptado.
+     */
+    protected function decryptRecoveryCodes(): array
+    {
+        if (empty($this->two_factor_recovery_codes)) return [];
+        try {
+            $raw = decrypt($this->two_factor_recovery_codes);
+            return json_decode($raw, true) ?? [];
+        } catch (\Throwable) {
+            return [];
+        }
+    }
+
+    /**
+     * ¿Está en el formato viejo (key=>true con códigos en plano)?
+     */
+    protected function isLegacyRecoveryFormat(array $stored): bool
+    {
+        if (!isset($stored['hashes']) || !is_array($stored['hashes'])) {
+            // Formato viejo: keys son códigos en plano, values son true.
+            return !empty($stored);
+        }
+        return false;
     }
 
     /**

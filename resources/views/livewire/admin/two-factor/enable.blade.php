@@ -90,7 +90,7 @@
 
             <p class="text-xs text-reina-dark-500 mb-6">
                 <strong class="text-reina-dark-700">⚠ Importante:</strong> estos códigos NO se vuelven a mostrar.
-                Si los perdés, contactá a otro super_admin para regenerarlos.
+                Si los perdés, regeneralos desde tu panel (se invalida el set anterior).
             </p>
 
             <button type="button" wire:click="done" class="btn-primary w-full">

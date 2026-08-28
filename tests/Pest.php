@@ -14,7 +14,7 @@ use Tests\TestCase;
 |
 */
 
-uses(TestCase::class, RefreshDatabase::class)->in('Feature', 'Unit/Actions');
+uses(TestCase::class, RefreshDatabase::class)->in('Feature', 'Unit/Actions', 'Unit/Models');
 uses(TestCase::class)->in('Unit/Services');
 
 /*
