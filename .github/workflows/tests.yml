@@ -1,0 +1,128 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancela jobs redundantes en el mismo PR/push.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pest:
+    name: Pest (PHP ${{ matrix.php }} · Postgres ${{ matrix.postgres }})
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: reina_test
+          POSTGRES_USER: reina
+          POSTGRES_PASSWORD: reina
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U reina -d reina_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2']
+        postgres: ['16-alpine']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pgsql, pdo_pgsql
+          coverage: none
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: ${{ runner.os }}-php-${{ matrix.php }}-composer-
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          echo "REINA_LICENSE_SECRET=test-secret-32-chars-minimum-xxxxxxx" >> .env
+
+      - name: Run Pest
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: reina_test
+          DB_USERNAME: reina
+          DB_PASSWORD: reina
+          APP_ENV: testing
+          APP_DEBUG: true
+          CACHE_DRIVER: array
+          SESSION_DRIVER: array
+          MAIL_MAILER: array
+          QUEUE_CONNECTION: sync
+        run: php artisan test
+
+  build-marketing:
+    name: Build marketing (Nuxt 3 SSR)
+    runs-on: ubuntu-latest
+    needs: pest
+
+    defaults:
+      run:
+        working-directory: apps/marketing
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/marketing/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+  build-app:
+    name: Build dashboard (Nuxt 3 SPA)
+    runs-on: ubuntu-latest
+    needs: pest
+
+    defaults:
+      run:
+        working-directory: apps/app
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
