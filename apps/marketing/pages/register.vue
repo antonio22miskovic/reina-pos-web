@@ -91,7 +91,9 @@ async function handleRegister() {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
       success.value = '¡Cuenta creada! Redirigiendo...'
-      setTimeout(() => navigateTo('http://localhost:8002/admin'), 1500)
+      setTimeout(() => {
+        window.location.href = 'http://localhost:8002/admin'
+      }, 1500)
     }
   } catch (e) {
     error.value = e.data?.message || 'Error al crear la cuenta'

@@ -71,7 +71,7 @@ async function handleLogin() {
     if (res.data?.token) {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
-      navigateTo('http://localhost:8002/admin')
+      window.location.href = 'http://localhost:8002/admin'
     }
   } catch (e) {
     error.value = e.data?.message || 'Credenciales inválidas'
