@@ -25,13 +25,18 @@ beforeEach(function () {
         ['name' => 'Prueba 30 días', 'price_cents' => 0, 'currency' => 'USD', 'duration_days' => 30, 'active' => true]
     );
 
-    // El Action requiere el secret configurado.
-    config(['reina.license.secret' => 'test-secret-32-chars-minimum-xxxxxxx']);
-    config(['reina.license.trial_duration_days' => 30]);
+    // Cargamos la private.key real (copiada en B2) al config para que la Action pueda firmar.
+    config([
+        'reina.license.private_key_pem' => file_get_contents(storage_path('private.key')),
+        'reina.license.public_key_pem'  => file_get_contents(storage_path('public.key')),
+        'reina.license.issuer'          => 'reina-pos-licensing',
+        'reina.license.algorithm'       => 'RS256',
+        'reina.license.trial_duration_days' => 30,
+    ]);
 });
 
-it('emite una licencia trial válida para un usuario sin licencia previa', function () {
-    $user = User::factory()->create();
+it('emite una licencia trial JWT válida para un usuario sin licencia previa', function () {
+    $user = User::factory()->create(['email' => 'ana@example.com']);
 
     $license = app(IssueTrialLicenseAction::class)->execute($user);
 
@@ -39,7 +44,9 @@ it('emite una licencia trial válida para un usuario sin licencia previa', funct
     expect($license->user_id)->toBe($user->id);
     expect($license->status)->toBe(License::STATUS_ACTIVE);
     expect($license->plan->code)->toBe('trial');
+    // El key ahora es un JWT (header.payload.signature).
     expect($license->key)->toContain('.');
+    expect(substr_count($license->key, '.'))->toBe(2);
     expect($license->expires_at->isFuture())->toBeTrue();
     expect($license->expires_at->diffInDays($license->issued_at))->toBe(30);
 });
@@ -85,10 +92,10 @@ it('lanza RuntimeException cuando el plan trial no está configurado', function 
         ->toThrow(RuntimeException::class);
 });
 
-it('lanza RuntimeException cuando REINA_LICENSE_SECRET no está definido', function () {
-    config(['reina.license.secret' => null]);
+it('lanza RuntimeException cuando REINA_LICENSE_PRIVATE_KEY no está definida', function () {
+    config(['reina.license.private_key_pem' => null]);
     $user = User::factory()->create();
 
     expect(fn () => app(IssueTrialLicenseAction::class)->execute($user))
-        ->toThrow(RuntimeException::class);
+        ->toThrow(RuntimeException::class, 'REINA_LICENSE_PRIVATE_KEY');
 });

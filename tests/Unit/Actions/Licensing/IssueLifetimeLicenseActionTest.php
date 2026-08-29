@@ -18,7 +18,12 @@ beforeEach(function () {
         ['code' => 'lifetime'],
         ['name' => 'Licencia de por vida', 'price_cents' => 14900, 'currency' => 'USD', 'duration_days' => null, 'active' => true]
     );
-    config(['reina.license.secret' => 'test-secret-32-chars-minimum-xxxxxxx']);
+    config([
+        'reina.license.private_key_pem' => file_get_contents(storage_path('private.key')),
+        'reina.license.public_key_pem'  => file_get_contents(storage_path('public.key')),
+        'reina.license.issuer'          => 'reina-pos-licensing',
+        'reina.license.algorithm'       => 'RS256',
+    ]);
 });
 
 it('emite una licencia lifetime válida', function () {

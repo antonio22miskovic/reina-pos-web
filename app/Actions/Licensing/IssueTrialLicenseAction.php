@@ -8,7 +8,6 @@ use App\Models\License;
 use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
@@ -17,14 +16,16 @@ use RuntimeException;
  * Reglas de negocio:
  *  - Un usuario sólo puede tener una licencia activa a la vez.
  *  - Si ya tiene una licencia `active` o `lifetime` vigente, lanza LicenseException.
- *  - El `key` es un UUID firmado con HMAC-SHA256 usando `config('reina.license.secret')`.
+ *  - El `key` es un JWT firmado con RS256 usando `GenerateSignedLicenseKey`.
+ *  - El JWT incluye `exp` porque el trial expira.
  *  - Toda emisión queda registrada en `audit_logs`.
  */
 class IssueTrialLicenseAction
 {
     /**
      * @throws LicenseException cuando el usuario ya tiene una licencia activa.
-     * @throws RuntimeException  cuando no existe el plan `trial` sembrado.
+     * @throws RuntimeException  cuando no existe el plan `trial` sembrado
+     *                            o cuando falta la clave privada RSA.
      */
     public function execute(User $user): License
     {
@@ -45,9 +46,12 @@ class IssueTrialLicenseAction
                 throw LicenseException::userAlreadyHasActive($user);
             }
 
-            $key = $this->generateSignedKey($user);
-
             $durationDays = (int) config('reina.license.trial_duration_days', 30);
+
+            /** @var GenerateSignedLicenseKey $keyGen */
+            $keyGen = app(GenerateSignedLicenseKey::class);
+            $key = $keyGen->execute($user, days: $durationDays);
+
             $issuedAt = now();
             $expiresAt = $issuedAt->copy()->addDays($durationDays);
 
@@ -72,19 +76,5 @@ class IssueTrialLicenseAction
 
             return $license;
         });
-    }
-
-    /**
-     * Genera un UUID firmado con HMAC-SHA256. El secreto debe estar definido en .env.
-     */
-    private function generateSignedKey(User $user): string
-    {
-        $secret = config('reina.license.secret');
-        if (!$secret) {
-            throw new RuntimeException('REINA_LICENSE_SECRET no está definido en .env.');
-        }
-        $payload = sprintf('%s|%s|%s', $user->id, $user->email, now()->timestamp);
-        $signature = hash_hmac('sha256', $payload, $secret);
-        return Str::uuid()->toString() . '.' . substr($signature, 0, 32);
     }
 }

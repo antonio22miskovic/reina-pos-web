@@ -8,22 +8,25 @@ use App\Models\License;
 use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
- * Emite una licencia LIFETIME para un usuario que ya pagó.
+ * Emite una licencia LIFETIME (vitalicia, sin expiración) para un usuario que pagó.
  *
  * Reglas:
- *  - Requiere el `Plan` con code `lifetime` sembrado y activo.
+ *  - Requiere el plan `lifetime` sembrado y activo.
  *  - Si el usuario ya tiene una licencia `lifetime` vigente → lanza LicenseException.
  *  - Si tiene licencias `active` (trial) o anteriores → las revoca con motivo `upgraded_to_lifetime`.
- *  - El `key` es un UUID firmado HS256 con `config('reina.license.secret')`.
- *  - `expires_at = null` (no expira).
- *  - Toda emisión queda registrada en `audit_logs`.
+ *  - El `key` es un JWT RS256 firmado con `GenerateSignedLicenseKey` SIN campo `exp` (vitalicia).
+ *  - Audita antes/después.
  */
 class IssueLifetimeLicenseAction
 {
+    /**
+     * @throws LicenseException cuando el usuario ya tiene una licencia lifetime.
+     * @throws RuntimeException  cuando no existe el plan `lifetime` sembrado
+     *                            o cuando falta la clave privada RSA.
+     */
     public function execute(User $user): License
     {
         $plan = Plan::where('code', 'lifetime')->where('active', true)->first();
@@ -43,7 +46,9 @@ class IssueLifetimeLicenseAction
                 ->where('status', License::STATUS_ACTIVE)
                 ->get();
 
-            $key = $this->generateSignedKey($user);
+            /** @var GenerateSignedLicenseKey $keyGen */
+            $keyGen = app(GenerateSignedLicenseKey::class);
+            $key = $keyGen->execute($user, days: null); // null = vitalicia, omite `exp`
 
             $now = now();
 
@@ -86,19 +91,5 @@ class IssueLifetimeLicenseAction
 
             return $license;
         });
-    }
-
-    /**
-     * Genera un UUID firmado con HMAC-SHA256. El secreto debe estar definido en .env.
-     */
-    private function generateSignedKey(User $user): string
-    {
-        $secret = config('reina.license.secret');
-        if (!$secret) {
-            throw new RuntimeException('REINA_LICENSE_SECRET no está definido en .env.');
-        }
-        $payload = sprintf('%s|%s|%s', $user->id, $user->email, now()->timestamp);
-        $signature = hash_hmac('sha256', $payload, $secret);
-        return Str::uuid()->toString() . '.' . substr($signature, 0, 32);
     }
 }
