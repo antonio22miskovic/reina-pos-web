@@ -9,6 +9,13 @@ use App\Models\User;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 
+if (!function_exists('decodeForTest')) {
+    function decodeForTest(string $jwt): object
+    {
+        return JWT::decode($jwt, new Key(config('reina.license.public_key_pem'), 'RS256'));
+    }
+}
+
 beforeEach(function () {
     Plan::updateOrCreate(
         ['code' => 'trial'],

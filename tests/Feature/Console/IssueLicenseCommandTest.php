@@ -21,9 +21,11 @@ beforeEach(function () {
     ]);
 });
 
-function decodeForTest(string $jwt): object
-{
-    return JWT::decode($jwt, new Key(config('reina.license.public_key_pem'), 'RS256'));
+if (!function_exists('decodeForTest')) {
+    function decodeForTest(string $jwt): object
+    {
+        return JWT::decode($jwt, new Key(config('reina.license.public_key_pem'), 'RS256'));
+    }
 }
 
 it('imprime un JWT firmado y devuelve 0', function () {
