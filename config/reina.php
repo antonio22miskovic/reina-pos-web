@@ -16,12 +16,30 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Licenciamiento
+    | Licenciamiento (JWT RS256)
     |--------------------------------------------------------------------------
+    | Las licencias se firman con RSA 2048-bit usando una clave privada RSA
+    | cuyo PEM se carga desde env (REINA_LICENSE_PRIVATE_KEY) o desde
+    | storage/private.key como fallback local.
+    |
+    | El desktop verifica los JWT con la clave pública correspondiente
+    | (public.key) que viene embebida en el instalador.
     */
     'license' => [
-        // Secreto HS256 para firmar * las *_key. Generar con: php artisan key:generate --show
-        'secret' => env('REINA_LICENSE_SECRET'),
+        // PEM privado (multiline). En Railway se monta como env var.
+        'private_key_pem' => env('REINA_LICENSE_PRIVATE_KEY')
+            ?: (file_exists(storage_path('private.key')) ? file_get_contents(storage_path('private.key')) : null),
+
+        // PEM público (sólo para tests / verificación en backend).
+        'public_key_pem' => env('REINA_LICENSE_PUBLIC_KEY')
+            ?: (file_exists(storage_path('public.key')) ? file_get_contents(storage_path('public.key')) : null),
+
+        // Issuer del JWT (standard claim `iss`).
+        'issuer' => env('REINA_LICENSE_ISSUER', 'reina-pos-licensing'),
+
+        // Algoritmo de firma.
+        'algorithm' => 'RS256',
+
         // Duración por defecto del trial en días.
         'trial_duration_days' => (int) env('REINA_TRIAL_DURATION_DAYS', 30),
     ],
