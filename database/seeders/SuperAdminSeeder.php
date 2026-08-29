@@ -5,12 +5,16 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 /**
- * Crea el super admin inicial y los roles base del panel admin.
- * Credenciales por defecto: admin@reina-pos.com / password (cambiar en primer login).
+ * Crea los super admins iniciales y los roles base del panel admin.
+ *
+ * Credenciales por defecto:
+ *  - admin@reina-pos.com / password
+ *  - villalobosantonio79@gmail.com / escampa1234
+ *
+ * Cambiar passwords en el primer login.
  */
 class SuperAdminSeeder extends Seeder
 {
@@ -21,16 +25,30 @@ class SuperAdminSeeder extends Seeder
             Role::firstOrCreate(['name' => $role, 'guard_name' => 'web']);
         }
 
-        $admin = User::updateOrCreate(
-            ['email' => 'admin@reina-pos.com'],
+        $admins = [
             [
-                'name' => 'Super Admin',
-                'password' => Hash::make('password'),
-                'role' => 'super_admin',
-                'email_verified_at' => now(),
-            ]
-        );
+                'email'    => 'admin@reina-pos.com',
+                'name'     => 'Super Admin',
+                'password' => 'password',
+            ],
+            [
+                'email'    => 'villalobosantonio79@gmail.com',
+                'name'     => 'Antonio Villalobos',
+                'password' => 'escampa1234',
+            ],
+        ];
 
-        $admin->syncRoles(['super_admin']);
+        foreach ($admins as $data) {
+            $admin = User::updateOrCreate(
+                ['email' => $data['email']],
+                [
+                    'name'              => $data['name'],
+                    'password'          => Hash::make($data['password']),
+                    'role'              => 'super_admin',
+                    'email_verified_at' => now(),
+                ]
+            );
+            $admin->syncRoles(['super_admin']);
+        }
     }
 }
