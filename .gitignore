@@ -17,3 +17,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Desktop installer (binario grande — actualizalo vía GitHub Releases en el futuro)
+apps/desktop-installer/reina-pos-setup.exe
