@@ -39,11 +39,10 @@
           Ingresar
         </a>
         <a
-          href="#cta-final"
+          href="/register"
           class="btn-primary text-sm sm:text-base py-2.5 px-4 sm:px-6"
-          @click="onCtaClick"
         >
-          Probar 30 días
+          Registrarse
         </a>
       </div>
     </div>
