@@ -20,3 +20,4 @@ yarn-error.log
 
 # Desktop installer (binario grande — actualizalo vía GitHub Releases en el futuro)
 apps/desktop-installer/reina-pos-setup.exe
+bin/node_modules/
