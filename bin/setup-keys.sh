@@ -86,7 +86,7 @@ echo ""
 # Verificar que ambas llaves sean par (que el public pueda verificar el private)
 if [ -f "$PRIVATE_KEY" ] && [ -f "$PUBLIC_KEY" ]; then
   echo "→ Verificando que las llaves sean un par válido (Node.js)..."
-  if command -v node >/dev/null 2>&1; then
+    if command -v node >/dev/null 2>&1; then
     # Verificamos firmando y verificando un token de prueba.
     if [ -d "node_modules/jsonwebtoken" ]; then
       JWT_TEST=$(node -e "
@@ -111,7 +111,9 @@ if [ -f "$PRIVATE_KEY" ] && [ -f "$PUBLIC_KEY" ]; then
         ERRORS=$((ERRORS+1))
       fi
     else
-      echo "  ⚠ node_modules/jsonwebtoken no instalado (skip)."
+      echo "  ⚠ bin/node_modules/jsonwebtoken no instalado."
+      echo "    Para instalarlo: cp -r /home/ramon/projects/ramon/nexa-admin-tool/nexa-admin-tool/node_modules bin/node_modules"
+      echo "    (bin/node_modules está en .gitignore; cada dev lo instala localmente)."
     fi
   else
     echo "  ⚠ Node.js no disponible (skip)."
