@@ -61,6 +61,7 @@ class AuthController extends Controller
                     'id'    => $user->id,
                     'name'  => $user->name,
                     'email' => $user->email,
+                    'role'  => $user->role,
                 ],
                 'license' => [
                     'key'        => $license->key,
@@ -111,6 +112,7 @@ class AuthController extends Controller
                     'id'    => $user->id,
                     'name'  => $user->name,
                     'email' => $user->email,
+                    'role'  => $user->role,
                 ],
                 'license' => $license ? [
                     'key'        => $license->key,

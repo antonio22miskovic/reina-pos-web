@@ -91,7 +91,7 @@ async function handleRegister() {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
 
-      // Crear sesión web para que quede logueado en el admin
+      // Crear sesión web para que quede logueado
       await $fetch(`${API_BASE}/api/auth/session-login`, {
         method: 'POST',
         body: { email: form.value.email, password: form.value.password },
@@ -99,8 +99,14 @@ async function handleRegister() {
       })
 
       success.value = '¡Cuenta creada! Entrando al panel...'
+
+      // Redirigir según role
+      const adminRoles = ['super_admin', 'finance', 'support', 'viewer']
+      const userRole = res.data.user.role || 'user'
       setTimeout(() => {
-        window.location.href = 'http://localhost:8002/admin'
+        window.location.href = adminRoles.includes(userRole)
+          ? 'http://localhost:8002/admin'
+          : 'http://localhost:8002/dashboard'
       }, 1000)
     }
   } catch (e) {

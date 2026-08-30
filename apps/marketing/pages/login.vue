@@ -72,14 +72,19 @@ async function handleLogin() {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
 
-      // Crear sesión web para que quede logueado en el admin
+      // Crear sesión web para que quede logueado
       await $fetch(`${API_BASE}/api/auth/session-login`, {
         method: 'POST',
         body: { email: form.value.email, password: form.value.password },
         credentials: 'include',
       })
 
-      window.location.href = 'http://localhost:8002/admin'
+      // Redirigir según role: admin va a /admin, usuario normal a /dashboard
+      const adminRoles = ['super_admin', 'finance', 'support', 'viewer']
+      const userRole = res.data.user.role || 'user'
+      window.location.href = adminRoles.includes(userRole)
+        ? 'http://localhost:8002/admin'
+        : 'http://localhost:8002/dashboard'
     }
   } catch (e) {
     error.value = e.data?.message || 'Credenciales inválidas'
