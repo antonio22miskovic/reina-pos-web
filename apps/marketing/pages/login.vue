@@ -71,7 +71,15 @@ async function handleLogin() {
     if (res.data?.token) {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
-      window.location.href = 'http://localhost:8002/login'
+
+      // Crear sesión web para que quede logueado en el admin
+      await $fetch(`${API_BASE}/api/auth/session-login`, {
+        method: 'POST',
+        body: { email: form.value.email, password: form.value.password },
+        credentials: 'include',
+      })
+
+      window.location.href = 'http://localhost:8002/admin'
     }
   } catch (e) {
     error.value = e.data?.message || 'Credenciales inválidas'

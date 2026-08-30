@@ -137,6 +137,38 @@ class AuthController extends Controller
     }
 
     /**
+     * POST /api/auth/session-login
+     *
+     * Crea una sesión web (cookie) para que el usuario quede logueado
+     * en el admin Livewire (/admin). Endpoint usado desde el frontend Nuxt
+     * después del registro o login para no tener que volver a loguear.
+     */
+    public function sessionLogin(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        $user = User::where('email', strtolower($data['email']))->first();
+
+        if (!$user || !Hash::check($data['password'], $user->password)) {
+            return $this->error(
+                message: 'Credenciales inválidas.',
+                code: 401,
+            );
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return $this->success(
+            data: ['admin_url' => '/admin'],
+            message: 'Sesión web iniciada.',
+        );
+    }
+
+    /**
      * GET /api/auth/me
      */
     public function me(Request $request): JsonResponse

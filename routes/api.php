@@ -39,6 +39,14 @@ Route::prefix('plans')->name('plans.')->group(function () {
 Route::prefix('auth')->name('auth.')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register');
     Route::post('/login',    [AuthController::class, 'login'])->name('login');
+    Route::post('/session-login', [AuthController::class, 'sessionLogin'])
+        ->middleware([
+            \Illuminate\Session\Middleware\StartSession::class,
+            \Illuminate\Cookie\Middleware\EncryptCookies::class,
+            \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+            \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        ])
+        ->name('session-login');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

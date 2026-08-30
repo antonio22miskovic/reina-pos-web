@@ -90,10 +90,18 @@ async function handleRegister() {
     if (res.data?.token) {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
-      success.value = '¡Cuenta creada! Redirigiendo al login...'
+
+      // Crear sesión web para que quede logueado en el admin
+      await $fetch(`${API_BASE}/api/auth/session-login`, {
+        method: 'POST',
+        body: { email: form.value.email, password: form.value.password },
+        credentials: 'include',
+      })
+
+      success.value = '¡Cuenta creada! Entrando al panel...'
       setTimeout(() => {
-        window.location.href = 'http://localhost:8002/login'
-      }, 1500)
+        window.location.href = 'http://localhost:8002/admin'
+      }, 1000)
     }
   } catch (e) {
     error.value = e.data?.message || 'Error al crear la cuenta'
