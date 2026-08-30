@@ -90,9 +90,9 @@ async function handleRegister() {
     if (res.data?.token) {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
-      success.value = '¡Cuenta creada! Redirigiendo...'
+      success.value = '¡Cuenta creada! Redirigiendo al login...'
       setTimeout(() => {
-        window.location.href = 'http://localhost:8002/admin'
+        window.location.href = 'http://localhost:8002/login'
       }, 1500)
     }
   } catch (e) {
